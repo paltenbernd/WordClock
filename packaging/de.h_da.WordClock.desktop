@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Word Clock
+GenericName=Word Clock
+GenericName[de]=Wortuhr
+Comment=Shows the time in German words
+Comment[de]=Zeigt die Uhrzeit in deutschen Wörtern an
+Exec=wordclock
+Icon=/usr/share/icons/hicolor/scalable/apps/de.h_da.WordClock.svg
+Terminal=false
+StartupNotify=true
+StartupWMClass=wordclock
+SingleMainWindow=true
+Categories=Qt;Utility;Clock;
+Keywords=clock;time;words;german;
+Keywords[de]=Uhr;Zeit;Wörter;Wortuhr;

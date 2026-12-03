@@ -1,0 +1,6 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/icons">
+        <file alias="de.h_da.WordClock.svg">icons/hicolor/scalable/apps/de.h_da.WordClock.svg</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,14 @@
+wordclock (1.0.0) unstable; urgency=medium
+
+  * First release for Linux, ported to Qt 6.
+  * New project structure, new icon, AppStream metadata.
+  * Single instance: a second start brings the running window to the front.
+  * Fix: hour words at full hours (FÜNF/ZEHN/DREI/VIER UHR) were lit in the
+    minute rows.
+  * Fix: rounding from xx:58 on now advances to the next hour.
+  * Fix: font size is correct right after start.
+  * Logic separated from GUI (core library), self-painting clock widget,
+    std::unique_ptr for ownership, unit tests run as part of the build.
+  * Web version (WebAssembly) and GitHub Actions workflow.
+
+ -- Peter Altenbernd <peter.altenbernd@h-da.de>  Thu, 03 Dec 2026 13:45:00 +0100

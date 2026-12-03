@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2019-2026 Peter Altenbernd <peter.altenbernd@h-da.de> -->
+<component type="desktop-application">
+  <id>de.h_da.WordClock</id>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Word Clock</name>
+  <summary>Shows the time in German words</summary>
+  <summary xml:lang="de">Zeigt die Uhrzeit in deutschen Wörtern an</summary>
+
+  <developer id="de.h_da">
+    <name>Peter Altenbernd</name>
+  </developer>
+  <update_contact>peter.altenbernd@h-da.de</update_contact>
+
+  <description>
+    <p>
+      Word Clock displays the current time as a German sentence on a
+      grid of letters, like the well-known word clocks for the wall.
+      The time is shown in steps of five minutes, for example
+      “ES IST FÜNF VOR HALB ACHT”.
+    </p>
+    <p xml:lang="de">
+      Word Clock zeigt die aktuelle Uhrzeit als deutschen Satz in einem
+      Buchstabenraster an, wie die bekannten Wortuhren für die Wand.
+      Die Zeit wird in Fünf-Minuten-Schritten dargestellt, zum Beispiel
+      „ES IST FÜNF VOR HALB ACHT“.
+    </p>
+    <p>Features:</p>
+    <p xml:lang="de">Funktionen:</p>
+    <ul>
+      <li>Freely resizable window, the letters scale along</li>
+      <li xml:lang="de">Frei skalierbares Fenster, die Buchstaben wachsen mit</li>
+      <li>Full screen mode (F11)</li>
+      <li xml:lang="de">Vollbildmodus (F11)</li>
+      <li>Runs as a single instance</li>
+      <li xml:lang="de">Läuft immer nur als eine Instanz</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">de.h_da.WordClock.desktop</launchable>
+  <icon type="stock">de.h_da.WordClock</icon>
+
+  <categories>
+    <category>Utility</category>
+    <category>Clock</category>
+  </categories>
+
+  <keywords>
+    <keyword>clock</keyword>
+    <keyword>time</keyword>
+    <keyword xml:lang="de">Uhr</keyword>
+    <keyword xml:lang="de">Wortuhr</keyword>
+  </keywords>
+
+  <provides>
+    <binary>wordclock</binary>
+  </provides>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.0.0" date="2026-12-03">
+      <description>
+        <p>First release for Linux, ported to Qt 6.</p>
+        <p xml:lang="de">Erste Version für Linux, portiert auf Qt 6.</p>
+      </description>
+    </release>
+  </releases>
+</component>
