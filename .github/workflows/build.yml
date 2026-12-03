@@ -74,9 +74,26 @@ jobs:
           source "$HOME/emsdk/emsdk_env.sh"
           QT_WASM="$HOME/Qt/$QT_VERSION/wasm_singlethread" ./packaging/build-wasm.sh
 
+      - name: Rauchtest im Browser (Headless-Chromium)
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          python packaging/smoke-test-wasm.py build/wasm build/wasm-screenshot.png
+          # Screenshot zur Diagnose auch im Log (base64-PNG)
+          echo "::group::Screenshot (base64)"
+          base64 -w0 build/wasm-screenshot.png; echo
+          echo "::endgroup::"
+
       - uses: actions/upload-artifact@v4
         with:
           name: wordclock-web
           path: |
             build/wordclock-web-*.tar.gz
             packaging/nginx-wordclock.conf
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wordclock-web-screenshot
+          path: build/wasm-screenshot.png
+          if-no-files-found: ignore
