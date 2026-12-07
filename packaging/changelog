@@ -6,6 +6,7 @@ wordclock (1.0.0) unstable; urgency=medium
   * Fix: hour words at full hours (FÜNF/ZEHN/DREI/VIER UHR) were lit in the
     minute rows.
   * Fix: rounding from xx:58 on now advances to the next hour.
+  * Fix: full hour one o'clock reads "ES IST EIN UHR" (was "EINS UHR").
   * Fix: font size is correct right after start.
   * Logic separated from GUI (core library), self-painting clock widget,
     std::unique_ptr for ownership, unit tests run as part of the build.

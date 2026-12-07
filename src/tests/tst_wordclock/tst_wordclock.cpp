@@ -56,7 +56,15 @@ void TestWordClock::sentence_data()
     // 12-Stunden-Anzeige und Mitternacht
     QTest::newRow("00:00") << QTime(0, 0)   << str("ES IST ZWÖLF UHR");
     QTest::newRow("12:00") << QTime(12, 0)  << str("ES IST ZWÖLF UHR");
-    QTest::newRow("13:00") << QTime(13, 0)  << str("ES IST EINS UHR");
+    QTest::newRow("13:00") << QTime(13, 0)  << str("ES IST EIN UHR");
+
+    // "EIN UHR" nur zur vollen Stunde, sonst "EINS"
+    QTest::newRow("01:00") << QTime(1, 0)   << str("ES IST EIN UHR");
+    QTest::newRow("01:05") << QTime(1, 5)   << str("ES IST FÜNF NACH EINS");
+    QTest::newRow("00:30") << QTime(0, 30)  << str("ES IST HALB EINS");
+    QTest::newRow("00:55") << QTime(0, 55)  << str("ES IST FÜNF VOR EINS");
+    QTest::newRow("round 00:58 to EIN UHR") << QTime(0, 58) << str("ES IST EIN UHR");
+    QTest::newRow("round 13:02 down") << QTime(13, 2) << str("ES IST EIN UHR");
     QTest::newRow("23:45") << QTime(23, 45) << str("ES IST VIERTEL VOR ZWÖLF");
     QTest::newRow("11:30") << QTime(11, 30) << str("ES IST HALB ZWÖLF");
     QTest::newRow("00:25") << QTime(0, 25)  << str("ES IST FÜNF VOR HALB EINS");

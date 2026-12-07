@@ -61,10 +61,13 @@ std::vector<std::string> digraph::GetSentence(int h, int min) const
     for (int w = 0; w < size; w++)
         for (int e : E[v][w])
             if (e == h) {
-                R.push_back(V[w]);
-
-                if (min == 0)
-                    R.push_back("UHR");   // Sonderbehandlung: "UHR" zur vollen Stunde
+                if (min == 0) {
+                    // Sonderbehandlung zur vollen Stunde: "EIN UHR" statt "EINS UHR", dann "UHR"
+                    R.push_back(w == N_U1 ? "EIN" : V[w]);
+                    R.push_back("UHR");
+                } else {
+                    R.push_back(V[w]);   // "FUENF NACH EINS", "HALB EINS" bleiben
+                }
 
                 return R;
             }
