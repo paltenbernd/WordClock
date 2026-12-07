@@ -26,11 +26,25 @@ app.depends = core ui
 # WebAssembly-Testprogramme laufen nicht auf dem Build-Rechner
 wasm: CONFIG += notests
 
+# Plasma-Hintergrund (Arbeitsflaeche/Sperrbildschirm): braucht Qt Quick, nicht im Browser
+!wasm:qtHaveModule(quick) {
+    SUBDIRS += qml plasma
+    qml.subdir     = src/qml        # QML-Modul de.h_da.wordclock
+    qml.depends    = core
+    plasma.subdir  = src/plasma     # KPackage fuer Plasma
+    plasma.depends = qml
+    CONFIG += wc_plasma
+} else {
+    !wasm: message("Qt Quick nicht gefunden - Plasma-Hintergrund wird nicht gebaut (Paket qt6-declarative-dev).")
+}
+
 !notests {
     SUBDIRS += tests
     tests.subdir  = src/tests
     tests.depends = core ui
+    wc_plasma: tests.depends += qml
     app.depends  += tests           # Programm wird erst gebaut, wenn alle Tests bestehen
+    wc_plasma: plasma.depends += tests
 }
 
 OTHER_FILES += \

@@ -1,0 +1,3 @@
+module de.h_da.wordclock
+plugin wordclockqmlplugin
+WordClockView 1.0 WordClockView.qml

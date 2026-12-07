@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "peter.altenbernd@h-da.de",
+                "Name": "Peter Altenbernd"
+            }
+        ],
+        "Category": "",
+        "Description": "Shows the time in German words",
+        "Description[de]": "Zeigt die Uhrzeit in deutschen Wörtern an",
+        "Icon": "$$WC_APP_ID",
+        "Id": "de.h_da.wordclock",
+        "License": "GPL-3.0-or-later",
+        "Name": "Word Clock",
+        "Version": "$$WC_VERSION"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -15,7 +15,7 @@ env:
 
 jobs:
   linux:
-    name: Linux (Tests + DEB)
+    name: Linux (Tests + DEBs)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -25,9 +25,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential qmake6 qt6-base-dev qt6-l10n-tools qt6-tools-dev-tools \
-            libqt6svg6 dpkg-dev lintian
+            qt6-declarative-dev qml6-module-qtquick qml6-module-qtquick-window \
+            qml6-module-qtqml-workerscript libqt6svg6 dpkg-dev lintian
 
-      - name: Bauen, testen, DEB erzeugen
+      - name: Bauen, testen, DEBs erzeugen (wordclock, wordclock-plasma)
         run: ./packaging/build-deb.sh
 
       - name: lintian

@@ -39,6 +39,8 @@ src/
   core/           Logik, nur Qt Core/Network   -> libwordclockcore.a
   ui/             Widgets                      -> libwordclockui.a
   app/            main(), Ressourcen, Übersetzungen, Installation -> wordclock
+  qml/            QML-Modul de.h_da.wordclock (Modell + Ansicht) -> Plasma-Hintergrund
+  plasma/         Plasma-Hintergrund-Plugin (KPackage)
   tests/          Unit-Tests (Qt Test), faketimesource.h
 translations/   Qt-Übersetzungen (.ts), Quelltexte englisch, Deutsch übersetzt
 ```
@@ -58,6 +60,9 @@ Widget kennt keine Uhrzeit.
 | ui | `WordClockWidget` | Zeichnet das Raster selbst (`paintEvent`); Schriftgröße folgt der Widgetgröße |
 | ui | `MainWindow` | Menü, Kontextmenü, Vollbild, Info-Dialog; besitzt den `ClockController` |
 | app | `main()` | Anwendung einrichten, Übersetzungen, Einzelinstanz, Fenster |
+| qml | `WordClockModel` | QML-Hülle um `ClockController`: Buchstaben, Maske der leuchtenden Felder |
+| qml | `WordClockView.qml` | Raster in Qt Quick, gleiche Geometrie und Farben wie das Widget |
+| plasma | `main.qml` | Plasma-`WallpaperItem`, zeigt `WordClockView` |
 
 ```
 QTimer::timeout                  --> ClockController::onTimeout
@@ -86,8 +91,13 @@ keine Lambdas.
 
 ```bash
 sudo apt install build-essential qmake6 qt6-base-dev qt6-l10n-tools \
-                 qt6-tools-dev-tools libqt6svg6 dpkg-dev
+                 qt6-tools-dev-tools libqt6svg6 dpkg-dev \
+                 qt6-declarative-dev qml6-module-qtquick
 ```
+
+`qt6-declarative-dev` und `qml6-module-qtquick` werden nur für den
+Plasma-Hintergrund gebraucht. Fehlen sie, baut qmake ihn nicht mit und
+meldet das.
 
 ## Bauen und testen
 
@@ -113,23 +123,28 @@ qmake6 CONFIG+=notests ../../WordClock.pro   # ohne Tests bauen
 | `tst_wordclock` | Sätze für alle Minutenformen, Rundung (inkl. xx:58 → nächste Stunde), alle 144 Zeiten ergeben exakt die leuchtenden Buchstaben, Stundenwörter liegen in den Stundenzeilen |
 | `tst_clockcontroller` | Signal nur bei Änderung, Anzeige sofort beim Start, Timer weckt zum Minutenwechsel und stellt sich neu |
 | `tst_singleinstance` | zweiter Start aktiviert den ersten, Schlüssel nach Ende wieder frei |
+| `tst_qml` | QML-Modul lädt wie in Plasma, Modell folgt der Zeit, Ansicht zeichnet leuchtende Buchstaben, `main.qml` des Plasma-Pakets lädt (mit Platzhalter für `WallpaperItem`), `metadata.json` gültig |
 | `tst_ui` | Schriftgröße stimmt ohne vorherige Größenänderung, Leuchtfarben werden gezeichnet, Fenster besitzt Controller, Schließen beendet die Anwendung, kein zweites Fenster, Vollbild blendet Menü aus |
 
-## DEB-Paket
+## DEB-Pakete
 
 ```bash
 ./packaging/build-deb.sh
-sudo apt install ./build/wordclock_1.0.0_amd64.deb
+sudo apt install ./build/wordclock_1.0.0_amd64.deb             # Programm
+sudo apt install ./build/wordclock-plasma_1.0.0_amd64.deb      # Plasma-Hintergrund
 ```
 
 Das Skript baut in `build/obj` (inklusive Tests), installiert per
-`make install` nach `build/pkgroot` und erzeugt
-`build/wordclock_<Version>_<Arch>.deb`. Die Bibliotheks-Abhängigkeiten
+`make install` nach `build/install`, verteilt die Dateien auf die beiden
+Pakete (`build/pkgroot/<Paket>`) und erzeugt
+`build/wordclock_<Version>_<Arch>.deb` und
+`build/wordclock-plasma_<Version>_<Arch>.deb`. Beide Pakete sind
+unabhängig voneinander installierbar. Die Bibliotheks-Abhängigkeiten
 werden mit `dpkg-shlibdeps` auf dem Build-System ermittelt; das DEB passt
 daher zu der Distribution, auf der es gebaut wird. `libqt6svg6` wird
 zusätzlich eingetragen, weil das SVG-Icon über ein Plugin geladen wird.
 
-Installiert werden:
+Installiert werden (Paket `wordclock`):
 
 | Pfad | Zweck |
 |------|-------|
@@ -140,6 +155,13 @@ Installiert werden:
 | `/usr/share/metainfo/de.h_da.WordClock.metainfo.xml` | AppStream für Discover/PackageKit (Autor, Lizenz) |
 | `/usr/share/man/man1/wordclock.1.gz` | Manpage |
 | `/usr/share/doc/wordclock/` | copyright, changelog |
+
+Paket `wordclock-plasma`:
+
+| Pfad | Zweck |
+|------|-------|
+| `/usr/lib/<arch>/qt6/qml/de/h_da/wordclock/` | QML-Modul (Plugin, `qmldir`, `WordClockView.qml`) |
+| `/usr/share/plasma/wallpapers/de.h_da.wordclock/` | Plasma-Hintergrund-Plugin |
 
 ### Neue Version
 
@@ -156,9 +178,33 @@ desktop-file-validate packaging/de.h_da.WordClock.desktop
 lintian build/wordclock_*.deb
 ```
 
+## Plasma-Hintergrund und Sperrbildschirm (Bildschirmschoner)
+
+Unter Plasma 6 (Wayland) gibt es keine klassischen Bildschirmschoner mehr.
+Stattdessen zeigt der Sperrbildschirm ein Hintergrund-Plugin an. Das Paket
+`wordclock-plasma` liefert dafür „Word Clock“ (für Plasma 6, entwickelt für Plasma 6.6).
+
+**Als Sperrbildschirm / Bildschirmschoner:**
+1. Systemeinstellungen → *Bildschirmsperre* → *Erscheinungsbild: Einrichten …*
+2. *Hintergrundbild-Typ*: **Word Clock** wählen, übernehmen.
+3. Optional die Uhr des Sperrbildschirms ausblenden.
+4. Wer keinen Passwortschutz will (reiner Bildschirmschoner): unter
+   *Bildschirmsperre* das Entsperren ohne Passwort einstellen.
+
+**Als Arbeitsflächen-Hintergrund:** Rechtsklick auf die Arbeitsfläche →
+*Arbeitsfläche und Hintergrundbild einrichten …* → *Hintergrundbild-Typ*:
+**Word Clock**.
+
+Empfehlung: zuerst als Arbeitsflächen-Hintergrund ausprobieren. Lädt er
+dort nicht, erscheint eine Fehlermeldung auf der Arbeitsfläche statt auf
+dem Sperrbildschirm.
+
+Nach dem Installieren oder Aktualisieren lädt Plasma neue Plugins erst nach
+einer Neuanmeldung (oder `plasmashell --replace &`).
+
 ## Web-Version (WebAssembly)
 
-Dieselben Quellen laufen auch im Browser. Unterschiede zur Desktop-Version:
+Dieselben Quellen laufen auch im Browser (ohne Plasma-Hintergrund). Unterschiede zur Desktop-Version:
 keine Einzelinstanz (jeder Tab ist eigenständig, `QLocalServer` gibt es
 im Browser nicht), das Fenster füllt den Seitenbereich, Rechtsklick
 öffnet nur den Info-Dialog. Unit-Tests laufen nur im Desktop-Build.
@@ -169,7 +215,7 @@ Jeder Push auf `main` startet `.github/workflows/build.yml`. Unter
 *Actions → Lauf → Artifacts* liegen danach:
 
 - `wordclock-web`: `wordclock-web-<Version>.tar.gz` und `nginx-wordclock.conf`
-- `wordclock-deb`: das DEB (Desktop-Build mit Tests und lintian)
+- `wordclock-deb`: die DEBs `wordclock` und `wordclock-plasma` (mit Tests und lintian)
 
 Qt- und Emscripten-Version stehen oben im Workflow (`QT_VERSION`,
 `EMSDK_VERSION`). Jede Qt-Version braucht genau ihre Emscripten-Version,

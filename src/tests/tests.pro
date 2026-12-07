@@ -9,3 +9,6 @@ SUBDIRS += \
     tst_clockcontroller \
     tst_singleinstance \
     tst_ui
+
+# Test fuer das QML-Modul (Plasma-Hintergrund)
+!wasm:qtHaveModule(quick): SUBDIRS += tst_qml

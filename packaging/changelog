@@ -10,5 +10,7 @@ wordclock (1.0.0) unstable; urgency=medium
   * Logic separated from GUI (core library), self-painting clock widget,
     std::unique_ptr for ownership, unit tests run as part of the build.
   * Web version (WebAssembly) and GitHub Actions workflow.
+  * New package wordclock-plasma: wallpaper for the Plasma desktop and
+    lock screen (screen saver replacement under Wayland).
 
  -- Peter Altenbernd <peter.altenbernd@h-da.de>  Thu, 03 Dec 2026 13:45:00 +0100
