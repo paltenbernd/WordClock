@@ -172,14 +172,14 @@ void TestQml::plasmaMainQmlLoads()
 
 void TestQml::plasmaMetadataIsValid()
 {
-    QFile f(QStringLiteral(WC_PLASMA_METADATA_IN));
+    // Genau die Datei, die installiert wird: ungueltiges JSON verwirft Plasma stillschweigend
+    QFile f(QStringLiteral(WC_PLASMA_METADATA));
     QVERIFY(f.open(QIODevice::ReadOnly));
-    QByteArray json = f.readAll();
-    json.replace("$$WC_VERSION", APP_VERSION).replace("$$WC_APP_ID", APP_ID);
 
     QJsonParseError err;
-    const QJsonDocument doc = QJsonDocument::fromJson(json, &err);
-    QVERIFY2(!doc.isNull(), qPrintable(err.errorString()));
+    const QJsonDocument doc = QJsonDocument::fromJson(f.readAll(), &err);
+    QVERIFY2(err.error == QJsonParseError::NoError, qPrintable(err.errorString()));
+    QVERIFY(doc.isObject());
 
     const QJsonObject root = doc.object();
     QCOMPARE(root.value(QStringLiteral("KPackageStructure")).toString(), QStringLiteral("Plasma/Wallpaper"));
@@ -187,7 +187,9 @@ void TestQml::plasmaMetadataIsValid()
 
     const QJsonObject plugin = root.value(QStringLiteral("KPlugin")).toObject();
     QCOMPARE(plugin.value(QStringLiteral("Id")).toString(), QStringLiteral("de.h_da.wordclock"));
-    QCOMPARE(plugin.value(QStringLiteral("Version")).toString(), QStringLiteral(APP_VERSION));
+    QCOMPARE(plugin.value(QStringLiteral("Version")).toString(), QStringLiteral(APP_VERSION));   // = WC_VERSION
+    QCOMPARE(plugin.value(QStringLiteral("Name")).toString(), QStringLiteral("Word Clock"));
+    QCOMPARE(plugin.value(QStringLiteral("Icon")).toString(), QStringLiteral(APP_ID));
 }
 
 int main(int argc, char *argv[])

@@ -10,11 +10,11 @@
         "Category": "",
         "Description": "Shows the time in German words",
         "Description[de]": "Zeigt die Uhrzeit in deutschen Wörtern an",
-        "Icon": "$$WC_APP_ID",
+        "Icon": "de.h_da.WordClock",
         "Id": "de.h_da.wordclock",
         "License": "GPL-3.0-or-later",
         "Name": "Word Clock",
-        "Version": "$$WC_VERSION"
+        "Version": "1.0.0"
     },
     "X-KDE-ParentApp": "org.kde.plasmashell",
     "X-Plasma-API-Minimum-Version": "6.0"

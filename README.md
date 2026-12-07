@@ -169,6 +169,8 @@ Paket `wordclock-plasma`:
 2. Neuen `<release>`-Eintrag in `packaging/de.h_da.WordClock.metainfo.xml`
    (das Build-Skript bricht ab, wenn er fehlt).
 3. Eintrag oben in `packaging/changelog`, Version in `packaging/wordclock.1`.
+4. `Version` in `src/plasma/package/metadata.json` (der Test `tst_qml`
+   bricht ab, wenn sie nicht zu `.qmake.conf` passt).
 
 ### Prüfen
 

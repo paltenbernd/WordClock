@@ -105,6 +105,14 @@ if [ -d "$INSTALL_ALL$PLASMA_QML" ]; then
     STAGE="$STAGE_ROOT/wordclock-plasma"
     take "$STAGE" "$PLASMA_QML"
     take "$STAGE" "$PLASMA_PKG"
+
+    # Ungueltiges JSON verwirft Plasma stillschweigend - die gepackte Datei pruefen
+    if command -v python3 >/dev/null; then
+        python3 -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' \
+            "$STAGE$PLASMA_PKG/metadata.json" \
+            || { echo "FEHLER: $PLASMA_PKG/metadata.json ist kein gueltiges JSON" >&2; exit 1; }
+    fi
+
     strip --strip-unneeded --remove-section=.comment --remove-section=.note \
         "$STAGE$PLASMA_QML/libwordclockqmlplugin.so"
     chmod 644 "$STAGE$PLASMA_QML/libwordclockqmlplugin.so"
