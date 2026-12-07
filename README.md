@@ -201,8 +201,9 @@ sudo nginx -t && sudo systemctl reload nginx
 ```
 
 Die App ist dann unter `https://<server>/wordclock/` erreichbar.
-`.wasm` muss als `application/wasm` ausgeliefert werden; Details in
-`packaging/nginx-wordclock.conf`.
+`.wasm` muss als `application/wasm` ausgeliefert werden. Die Konfiguration
+legt die Dateitypen dafür selbst fest, `/etc/nginx/mime.types` muss nicht
+geändert werden.
 
 ## Übersetzungen pflegen
 
