@@ -1,11 +1,16 @@
 # Baut Word Clock fuer Linux (mit Unit-Tests und DEB) und fuer das Web (WebAssembly).
 # Ergebnisse stehen nach jedem Lauf unter "Actions" -> Lauf -> "Artifacts" zum Download.
+#
+# Neue Version veroeffentlichen (GitHub-Release, ohne Anmeldung abrufbar):
+#   git tag v1.0.1 && git push origin v1.0.1
+# Die Version im Tag muss zu WC_VERSION in .qmake.conf passen.
 
 name: Build
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -98,3 +103,49 @@ jobs:
           name: wordclock-web-screenshot
           path: build/wasm-screenshot.png
           if-no-files-found: ignore
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, wasm]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag muss zur Projektversion passen
+        run: |
+          VERSION="$(sed -n 's/^WC_VERSION *= *//p' .qmake.conf | tr -d '[:space:]')"
+          [ "${GITHUB_REF_NAME}" = "v${VERSION}" ] || {
+            echo "Tag ${GITHUB_REF_NAME} passt nicht zu WC_VERSION=${VERSION} in .qmake.conf"; exit 1; }
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Dateien mit festen Namen bereitstellen
+        run: |
+          mkdir -p release
+          cp "$(find dist/wordclock-web -name 'wordclock-web-*.tar.gz')" release/wordclock-web.tar.gz
+          cp "$(find dist/wordclock-web -name 'nginx-wordclock.conf')"  release/nginx-wordclock.conf
+          cp dist/wordclock-deb/*.deb release/
+          ls -la release
+
+      - name: GitHub-Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<EOF
+          Word Clock ${GITHUB_REF_NAME}
+
+          **Web-Version auf den Server holen:**
+          \`\`\`
+          curl -LO https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/wordclock-web.tar.gz
+          sudo tar -C /var/www/wordclock -xzf wordclock-web.tar.gz
+          \`\`\`
+
+          **Linux:** \`wordclock_*.deb\` (Programm), \`wordclock-plasma_*.deb\` (Hintergrund/Sperrbildschirm)
+          EOF
+          gh release create "${GITHUB_REF_NAME}" release/* \
+            --title "Word Clock ${GITHUB_REF_NAME}" --notes-file notes.md

@@ -238,6 +238,28 @@ QT_WASM=~/Qt/6.12.1/wasm_singlethread ./packaging/build-wasm.sh
 Ergebnis: `build/wasm/` und `build/wordclock-web-<Version>.tar.gz`
 (mit vorkomprimierten `.gz`-Dateien für nginx).
 
+### Neue Version veröffentlichen
+
+```bash
+git tag v1.0.1 && git push origin v1.0.1     # Version muss zu WC_VERSION passen
+```
+
+Der Workflow baut und testet dann alles und legt ein GitHub-Release an.
+Die Dateien sind ohne Anmeldung abrufbar, die neueste Version immer unter
+derselben Adresse:
+
+- `https://github.com/paltenbernd/WordClock/releases/latest/download/wordclock-web.tar.gz`
+- `https://github.com/paltenbernd/WordClock/releases/latest/download/nginx-wordclock.conf`
+- die beiden DEBs (`wordclock_<Version>_amd64.deb`, `wordclock-plasma_<Version>_amd64.deb`)
+
+Web-Version auf dem Server aktualisieren:
+
+```bash
+cd /tmp
+curl -LO https://github.com/paltenbernd/WordClock/releases/latest/download/wordclock-web.tar.gz
+sudo tar -C /var/www/wordclock -xzf wordclock-web.tar.gz
+```
+
 ### Auf nginx ausliefern
 
 ```bash
