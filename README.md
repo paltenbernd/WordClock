@@ -240,11 +240,13 @@ Ergebnis: `build/wasm/` und `build/wordclock-web-<Version>.tar.gz`
 
 ### Neue Version veröffentlichen
 
-```bash
-git tag v1.0.1 && git push origin v1.0.1     # Version muss zu WC_VERSION passen
-```
+1. `WC_VERSION` usw. erhöhen (siehe „Neue Version“ oben) und pushen.
+2. Auf GitHub: *Actions* → *Build* → *Run workflow* → Haken bei
+   „GitHub-Release … veröffentlichen“ → *Run workflow*.
+   (Alternativ per Git: `git tag v1.0.1 && git push origin v1.0.1`.)
 
-Der Workflow baut und testet dann alles und legt ein GitHub-Release an.
+Der Workflow baut und testet dann alles und legt das Release `v<Version>`
+an. Gibt es die Version schon, bricht er mit einem Hinweis ab.
 Die Dateien sind ohne Anmeldung abrufbar, die neueste Version immer unter
 derselben Adresse:
 
